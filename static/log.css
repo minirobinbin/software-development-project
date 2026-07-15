@@ -1,0 +1,42 @@
+html, body {
+    height: 100%;
+    font-family: SFProRounded;
+    font-size: 1vw;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    background-color: #1f1f1f;
+    color: aliceblue;
+}
+
+td {
+    width: 200px;
+    margin: 10px;
+}
+
+table {
+    background-color: rgb(50, 50, 50);
+    color: aliceblue;
+    font-family: Arial, Helvetica, sans-serif;
+    position: absolute;
+    top: 20px;  
+    right: 20px; 
+    margin: 0;
+}
+
+.select2-container--default .select2-selection--single {
+    background-color: #1e1e1e;
+    color: #668;
+    border: 1px solid #555;
+}
+
+.select2-dropdown {
+    background-color: #2a2a2a;
+    color: #101010;
+}
+
+.select2-results__option--highlighted {
+    background-color: #989898 !important;
+}
+
+@font-face { font-family: SFProRounded; src: url('SF-Pro-Rounded-Light.otf'); } 

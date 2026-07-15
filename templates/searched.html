@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <link rel="stylesheet" href="{{ url_for('static', filename='search.css') }}">
+        <link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.15.4/css/all.css">
+        <title>Melbourne bus tracker - Search bus</title>
+        <link href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" rel="stylesheet"/>
+        <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin=""/>
+        <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+    </head>
+
+    <body>
+        <h1>Search a Bus</h1>
+        <button onclick="history.back()">Go Back</button>
+
+        {% if message %}
+            {{ message|safe }}
+        {% endif %}
+        {% if location %}
+            <div class="mapdiv">
+                <div id="map"></div>
+            </div>
+            <script>
+                // var map = L.map('map',{zoomControl: false}).setView([-37.73115500, 145.07864378], 20);
+                // L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                //     maxZoom: 19,
+                //     attribution: '&copy; <a href="http://www.openstreetmap.org/copyright">OpenStreetMap</a>'
+                // }).addTo(map);
+
+                var bus = {{ location | tojson }};
+                    // console.log(bus)
+                    for (const key in bus) {
+                        // console.log(bus[key].colour);
+                        const bearing = bus[key].bearing || 0; // fallback if missing
+                        const trainIcon = L.divIcon({
+                        html: `
+                            <div class="location">
+                                <div class="circle" style='background-color: #${bus[key].colour}'></div>
+                                <div class="triangle" style="transform: rotate(${bearing}deg)"></div>
+                            </div>
+                        `,
+                        className: "",   // prevents Leaflet from adding default styles
+                        iconSize: [30, 20], // adjust to match your design
+                        iconAnchor: [15, 10] // center the marker properly
+                    });
+                        const [lat, lng] = bus[key].location.split(",");
+                        var map = L.map('map',{zoomControl: false}).setView([lat, lng], 15);
+                        L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                            maxZoom: 19,
+                            attribution: '&copy; <a href="http://www.openstreetmap.org/copyright">OpenStreetMap</a>'
+                        }).addTo(map);
+                        L.marker([lat,lng],{ icon: trainIcon }).addTo(map).bindPopup("<b>"+bus[key].number_plate+"</b>"+"</br>"+bus[key].text,{className: 'bus-popup',closeButton: false}).openPopup();  
+                    }
+            </script>
+        {% endif %}
+
+        {% if photo %}
+            <img src="{{ url_for('static', filename=photo) }}">
+        {% endif %}
+
+
+    </body>
+</html>

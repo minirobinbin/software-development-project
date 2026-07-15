@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <link rel="stylesheet" href="{{ url_for('static', filename='search.css') }}">
+        <link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.15.4/css/all.css">
+        <title>Melbourne bus tracker - Search bus</title>
+        <link href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" rel="stylesheet" />
+    </head>
+
+    <body>
+        <h1>Search a Bus</h1>
+
+        <form action="{{ url_for('search_bus') }}" method="post">
+            <p>Enter Bus</p>
+            <input name="busNumber" type="text" placeholder="Eg. D1360" autocomplete="off" required="required"><div class="popup" onclick="togglePopup()"> <i class="fas fa-info-circle"></i><span class="popuptext" id="myPopup">Dysons: D<br>Kinetic: K<br>Transit Systems: TS<br>Ventura: V<br>CDC: C (also include depot letter eg: W,T or O)<br>Skybus: S<br>McKenzies: MK</span></div>
+            <br>
+            <button type="submit">Submit</button>
+        </form>
+
+        <script>// When the user clicks on <div>, open the popup
+        function togglePopup() {
+        var popup = document.getElementById("myPopup");
+        popup.classList.toggle("show");
+        }
+        </script>
+
+        {% if message %}
+            {{ message|safe }}
+        {% endif %}
+    </body>
+</html>

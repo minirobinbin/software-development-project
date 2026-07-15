@@ -1,0 +1,53 @@
+html, body {
+    height: 100%;
+    font-family: SFProRounded;
+    font-size: 1vw;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+}
+#bus {
+    position: absolute; 
+    right: 20px; 
+    margin: 0;
+    font-size: 1vw;
+    bottom: 50%;
+    z-index: 9;
+}
+
+#map { 
+    height: 100%; 
+    width: 100%;          /* Stretches the flex row across the entire width of the viewport */
+    z-index: 1;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    position: absolute;
+}
+
+.location {
+    display: flex;
+    align-items: center;
+    height: 20px;
+    width: auto;
+}
+.circle {
+    height: 16px;
+    width: 16px;
+    border-radius: 50%;
+    border: 2px solid #242424;
+    z-index: 1;
+}
+
+.triangle {
+    height: 16px;
+    width: 16px;
+    background: #242424;
+    clip-path: polygon(36% 0, 100% 50%, 36% 100%, 0 100%, 0 0);
+    margin-left: -10px;
+    transform-origin: left center;
+    z-index: 0;
+} 
+
+@font-face { font-family: SFProRounded; src: url('SF-Pro-Rounded-Light.otf'); } 

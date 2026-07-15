@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <link rel="stylesheet" href="{{ url_for('static', filename='Style.css') }}">
+        <link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.15.4/css/all.css">
+        <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin=""/>
+        <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+        <title>Melbourne bus tracker</title>
+    </head>
+
+    <body>
+        {{ bus|safe }}
+
+        <div id="map"></div>
+        <marquee direction="right" style="position: absolute; bottom: 5px;z-index: 9;">{{ test }}</marquee>
+
+    </body>
+    <script>
+        var map = L.map('map',{zoomControl: false}).setView([-37.73115500, 145.07864378], 13);
+        L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+            maxZoom: 19,
+            attribution: '&copy; <a href="http://www.openstreetmap.org/copyright">OpenStreetMap</a>'
+        }).addTo(map);
+        
+        // var viewbank = L.marker([-37.74115500, 145.08864378]).addTo(map);
+        // viewbank.bindPopup("<b>Viewbank  College on Warren Rd</b><br>Stop ID: 44595");
+        
+
+        var trains = {{ buslocation | tojson }};
+            // console.log(trains)
+            for (const key in trains) {
+                // console.log(trains[key].colour);
+                const bearing = trains[key].bearing || 0; // fallback if missing
+                const trainIcon = L.divIcon({
+                html: `
+                    <div class="location">
+                        <div class="circle" style='background-color: #${trains[key].colour}'>${trains[key].number_plate}</div>
+                        <div class="triangle" style="transform: rotate(${bearing}deg)"></div>
+                    </div>
+                `,
+                className: "",   // prevents Leaflet from adding default styles
+                iconSize: [30, 20], // adjust to match your design
+                iconAnchor: [15, 10] // center the marker properly
+            });
+                const [lat, lng] = trains[key].location.split(",");
+                L.marker([lat,lng],{ icon: trainIcon }).addTo(map).bindPopup("<b>"+trains[key].number_plate+"</b>"+"</br>"+trains[key].text,{className: 'bus-popup',closeButton: false}).openPopup();  
+            }
+    </script>
+</html>
