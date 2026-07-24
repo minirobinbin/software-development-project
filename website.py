@@ -6,6 +6,7 @@ from flask import request
 import csv
 import os
 import platetolocation
+from collections import defaultdict
 
 
 app = Flask(__name__, static_folder='static', static_url_path='/static')
@@ -253,17 +254,51 @@ async def search_bus():
         location = await platetolocation.get(plate)
     except:
         location = ""
-    print(location)
+    # print(location)
+    try:
+        for trip in location:
+            trip_id = trip
+        print(trip_id)
+        with open('trips.txt','r') as trips:
+            reader = csv.reader(trips)
+            next(reader)
+            for row in reader:
+                if row[2] == trip_id:
+                    shape = row[3]
+                    break
+        shapes = defaultdict(list)
+        with open("shapes.txt", newline="") as f:
+            reader = csv.reader(f)
+            next(reader)
+            for row in reader:
+                shape_id = row[0]
+                lat = float(row[1])
+                lon = float(row[2])
+                seq = int(row[3])
+                shapes[shape_id].append((seq, lat, lon))
+        print(shape)
+        # sort each shape by sequence
+        for sid in shapes:
+            # print(sid)
+            if sid == shape:
+                shapes[sid] = [
+                    (lat, lon) for seq, lat, lon in sorted(shapes[sid])
+                ]
+    except:
+        shapes = defaultdict(list)
     try:
         photo_path = os.path.join("static", "photos", f"{plate}.png")
     except:
         photo_path = ""
     if os.path.exists(photo_path):
         photo = f"photos/{plate}.png"
-        return render_template("searched.html", message=messagetosend, items=my_list, photo=photo, location=location)
+        return render_template("searched.html", message=messagetosend, items=my_list, photo=photo, location=location, shapes=shapes)
     else:
-        return render_template("searched.html", message=messagetosend, items=my_list, location=location)
+        return render_template("searched.html", message=messagetosend, items=my_list, location=location, shapes=shapes)
 
+@app.route('/history')
+async def history():
+    return render_template("history.html")
 
 @app.after_request
 def add_header(response):

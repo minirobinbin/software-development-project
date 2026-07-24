@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html>
     <head>
+        <link rel="stylesheet" href="{{ url_for('static', filename='main.css') }}">
         <link rel="stylesheet" href="{{ url_for('static', filename='search.css') }}">
         <link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.15.4/css/all.css">
         <title>Melbourne bus tracker - Search bus</title>
@@ -8,13 +9,26 @@
     </head>
 
     <body>
+        <a href="{{ url_for('main') }}" class="homebutton">Home</a>
         <h1>Search a Bus</h1>
 
+        <h2>Enter Bus</h2>
+        
         <form action="{{ url_for('search_bus') }}" method="post">
-            <p>Enter Bus</p>
-            <input name="busNumber" type="text" placeholder="Eg. D1360" autocomplete="off" required="required"><div class="popup" onclick="togglePopup()"> <i class="fas fa-info-circle"></i><span class="popuptext" id="myPopup">Dysons: D<br>Kinetic: K<br>Transit Systems: TS<br>Ventura: V<br>CDC: C (also include depot letter eg: W,T or O)<br>Skybus: S<br>McKenzies: MK</span></div>
-            <br>
-            <button type="submit">Submit</button>
+            <input name="busNumber" type="text" placeholder="Eg. D1360" autocomplete="off" required="required" id="inputnumber">
+            <button type="submit" id="submitbutton"><i class="fas fa-search"></i></button>
+            <div class="popup" onclick="togglePopup()">
+                <i class="fas fa-info-circle"></i>
+                <span class="popuptext" id="myPopup">
+                    Dysons: D<br>
+                    Kinetic: K<br>
+                    Transit Systems: TS<br>
+                    Ventura: V<br>
+                    CDC: C (also include depot letter eg: W,T or O)<br>
+                    Skybus: S<br>
+                    McKenzies: MK
+                </span>
+            </div>
         </form>
 
         <script>// When the user clicks on <div>, open the popup

@@ -1,10 +1,5 @@
 html, body {
-    height: 100%;
-    font-family: SFProRounded;
-    font-size: 1vw;
-    margin: 0;
-    padding: 0;
-    overflow: hidden;
+    margin: 10px;
     background-color: #1f1f1f;
     color: aliceblue;
 }
@@ -19,7 +14,7 @@ table {
     color: aliceblue;
     font-family: Arial, Helvetica, sans-serif;
     position: absolute;
-    top: 20px;  
+    top: 10%;  
     right: 20px; 
     margin: 0;
 }

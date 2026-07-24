@@ -5,3 +5,7 @@ temp.py
 static/photos/
 static/bus.png
 static/SF-Pro-Rounded-Light.otf
+.venv
+__pycache__/
+shapes.txt
+trips.txt
