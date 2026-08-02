@@ -50,12 +50,18 @@ async def get(bus,date,route,start,end):
                     plate = row[1]
                     bus = row[0]
                     operator = row[2]
-    with open('logs.txt', 'r+', newline='') as file:
-        data = file.readlines()
-        if data == []:
+    if os.path.exists("logs.txt"):
+        with open('logs.txt', 'r+', newline='') as file:
+            data = file.readlines()
+            if data == []:
+                id = 0
+            else:
+                id = data[-1].split(',')[0][1:]
+    else:
+        with open('logs.txt', 'w', newline='') as file:
             id = 0
-        else:
-            id = data[-1].split(',')[0][1:]
+            
+
     
     id = dectohex(hextodec(id)+1)
     with open('logs.txt','a') as logs:

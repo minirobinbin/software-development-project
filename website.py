@@ -9,7 +9,14 @@ import os
 import utils.supportfunctions.platetolocation as platetolocation
 from collections import defaultdict
 from utils.supportfunctions.stats import topStats
+import utils.supportfunctions.downloadgtfs as downloadgtfs
 
+
+# starting procedure
+if not os.path.exists("shapes.txt"):
+    downloadgtfs.download("shapes")
+if not os.path.exists("trips.txt"):
+    downloadgtfs.download("trips")
 
 app = Flask(__name__, static_folder='static', static_url_path='/static')
 shapes = defaultdict(list)
@@ -41,11 +48,15 @@ async def log():
 
 @app.route('/logged')
 async def logged():
-    messagetosend= await logpage.getlogged()
-    lines = topStats('lines', 0)
-    sets = topStats('sets', 0)
-    pairs = topStats('pairs', 0)
-    return render_template("logged.html", message=messagetosend,toproute=lines[0],topbus=sets[0],toptrip=pairs[0])
+    if os.path.exists("logs.txt"):
+        messagetosend= await logpage.getlogged()
+        lines = topStats('lines', 0)
+        sets = topStats('sets', 0)
+        pairs = topStats('pairs', 0)
+        return render_template("logged.html", message=messagetosend,toproute=lines[0],topbus=sets[0],toptrip=pairs[0])
+    else:
+        messagetosend = "No logs to show!"
+        return render_template("logged.html", message=messagetosend)
 
 @app.route('/logged', methods=['POST'])
 async def deletelog():
@@ -99,7 +110,7 @@ async def search_bus():
                     (lat, lon) for seq, lat, lon in sorted(shapes[sid])
                 ]
     except Exception as e:
-        print(e)
+        print(f"error: {e}")
         shapes = defaultdict(list)
     try:
         photo_path = os.path.join("static", "photos", f"{plate}.png")

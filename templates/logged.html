@@ -18,7 +18,8 @@
                 {{ message|safe }}
             {% endif %}
         </div>
-        <div id="statspage">
+        {% if toproute %}
+            <div id="statspage">
             <h1 id="statstitle">Stats</h1>
             <b><p class="statsdata">Top Route</p></b>
             <p class="statsdata">{{ toproute }}</p>
@@ -28,11 +29,9 @@
             <p class="statsdata">{{ toptrip }}</p>
             <!-- <b><p class="statsdata">Total Distance</p></b>
             <p class="statsdata">{{ totaldistance }}</p> -->
-        </div>
-
-        {% if message %}
-            {{ message|safe }}
+            </div>
         {% endif %}
+        
     </body>
 <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
