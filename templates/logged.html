@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <link rel="stylesheet" href="{{ url_for('static', filename='main.css') }}">
+        <link rel="stylesheet" href="{{ url_for('static', filename='log.css') }}">
+        <link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.15.4/css/all.css">
+        <title>Melbourne bus tracker - Log bus</title>
+        <link href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" rel="stylesheet" />
+    </head>
+
+    <body>
+        <a href="{{ url_for('main') }}" class="homebutton">Home</a>
+        <h1>Logged Buses</h1>
+        <button onclick="history.back()" id="backbutton"><i class="fas fa-arrow-circle-left"></i> Go Back</button>
+        <br>
+        <div id="logs">
+            {% if message %}
+                {{ message|safe }}
+            {% endif %}
+        </div>
+        <div id="statspage">
+            <h1 id="statstitle">Stats</h1>
+            <b><p class="statsdata">Top Route</p></b>
+            <p class="statsdata">{{ toproute }}</p>
+            <b><p class="statsdata">Top Bus</p></b>
+            <p class="statsdata">{{ topbus }}</p>
+            <b><p class="statsdata">Top trip</p></b>
+            <p class="statsdata">{{ toptrip }}</p>
+            <!-- <b><p class="statsdata">Total Distance</p></b>
+            <p class="statsdata">{{ totaldistance }}</p> -->
+        </div>
+
+        {% if message %}
+            {{ message|safe }}
+        {% endif %}
+    </body>
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
+<script>
+$(document).ready(function() {
+    $('.stop').select2({
+        placeholder: "Select a stop",
+        allowEmptyOption: true,
+        create: false
+    });
+});
+</script>
+</html>

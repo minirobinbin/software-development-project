@@ -9,7 +9,7 @@ td {
     margin: 10px;
 }
 
-table {
+#logged {
     background-color: rgb(50, 50, 50);
     color: aliceblue;
     font-family: Arial, Helvetica, sans-serif;
@@ -19,6 +19,82 @@ table {
     margin: 0;
 }
 
+#logs {
+    width: 83%;
+    float: right;
+    margin: 1px;
+    overflow-y: auto;     
+    overflow-x: hidden;
+    max-height: 90%;
+    scrollbar-width: none;
+}
+
+/* Chrome, Edge, Safari */
+#logs::-webkit-scrollbar {
+    display: none;
+}
+
+.log {
+    background-color: #555;
+    border-radius: 10px;
+    width: 100%;
+    margin: 0 auto 20px;   /* centers the table */
+    position: relative;
+}
+
+#statspage {
+    background-color: #555;
+    height: auto;
+    width: 15%;
+    position: absolute;
+    top: 30%;
+    left: 20px;
+    z-index: 9;
+    border-radius: 10px;
+}
+
+#statstitle {
+    padding-left: 10px;
+}
+
+.statsdata {
+    padding-left:10px;
+}
+
+.logphoto {
+    width: 100%; 
+    right:20%; 
+    position: relative; 
+    border-radius: 10px;
+}
+
+.buttons {
+    color:aliceblue;
+    text-decoration: none;
+    font-size: 5vw;
+    align-items: center;
+    background-color: #989898;
+    padding: 3vw;
+    padding-top: 7vw;
+    padding-bottom: 7vw;
+    border-radius: 10px;
+}
+
+#buttonbox {
+    align-items: center;
+    top: 50%;
+    bottom: 50%;
+    position: absolute;
+    width: 100%;
+    z-index: 9;
+    font-size: 2vw;
+    margin: 0;
+
+    display: flex;
+    justify-content: center;  
+    gap: 3vw;       
+    align-items: center; 
+}
 .select2-container--default .select2-selection--single {
     background-color: #1e1e1e;
     color: #668;

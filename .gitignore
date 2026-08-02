@@ -9,3 +9,7 @@ static/SF-Pro-Rounded-Light.otf
 __pycache__/
 shapes.txt
 trips.txt
+rename.env
+bussets.csv
+log_template.html
+.env

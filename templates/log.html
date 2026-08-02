@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <link rel="stylesheet" href="{{ url_for('static', filename='main.css') }}">
+        <link rel="stylesheet" href="{{ url_for('static', filename='log.css') }}">
+        <link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.15.4/css/all.css">
+        <title>Melbourne bus tracker - Log bus</title>
+        <link href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" rel="stylesheet" />
+    </head>
+
+    <body>
+        <a href="{{ url_for('main') }}" class="homebutton">Home</a>
+        <h1>Logs</h1>
+        <div id="buttonbox">
+            <p><a href="{{ url_for('logging') }}" class="buttons"><i class="fas fa-clipboard"></i> Log a Bus</a></p>
+            <p><a href="{{ url_for('logged') }}" class="buttons"><i class="fas fa-search"></i> View Logs</a></p>
+        </div>
+    </body>
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
+<script>
+$(document).ready(function() {
+    $('.stop').select2({
+        placeholder: "Select a stop",
+        allowEmptyOption: true,
+        create: false
+    });
+});
+</script>
+</html>

@@ -14,7 +14,7 @@
 
         <h2>Enter Bus</h2>
         
-        <form action="{{ url_for('search_bus') }}" method="post">
+        <form action="{{ url_for('search_bus') }}" method="post" id="box">
             <input name="busNumber" type="text" placeholder="Eg. D1360" autocomplete="off" required="required" id="inputnumber">
             <button type="submit" id="submitbutton"><i class="fas fa-search"></i></button>
             <div class="popup" onclick="togglePopup()">

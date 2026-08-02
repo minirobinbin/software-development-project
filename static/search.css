@@ -59,7 +59,7 @@ img {
 
 #submitbutton {
     font-size: 3vw;
-    margin-top: 5px;
+    
 }
 
 /* Popup container */
@@ -97,6 +97,11 @@ font-size: 3vw;
     border-style: solid;
     border-color: #555 transparent transparent transparent;
     rotate: 90deg;
+}
+
+#box {
+    display: flex;
+    align-items: center;
 }
 
 /* Toggle this class when clicking on the popup container (hide and show the popup) */
