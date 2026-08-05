@@ -16,6 +16,15 @@ html, body {
     right: 20px;
 }
 
+.backbutton {
+    background-color: rgb(222, 222, 222);
+    text-decoration: none;
+    cursor: pointer;
+    color: black;
+    padding:5px;
+    border-radius: 5px;
+}
+
 .location {
     display: flex;
     align-items: center;

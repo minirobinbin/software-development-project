@@ -3,6 +3,7 @@
     <head>
         <link rel="stylesheet" href="{{ url_for('static', filename='main.css') }}">
         <link rel="stylesheet" href="{{ url_for('static', filename='search.css') }}">
+        <link rel="icon" type="image/x-icon" href="{{ url_for('static', filename='icon.png') }}">
         <link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.15.4/css/all.css">
         <title>Melbourne bus tracker - Search bus</title>
         <link href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" rel="stylesheet"/>
@@ -14,7 +15,10 @@
         <a href="{{ url_for('main') }}" class="homebutton">Home</a>
         <h1>Search a Bus</h1>
         <button onclick="history.back()" id="backbutton"><i class="fas fa-arrow-circle-left"></i> Go Back</button>
-
+        <form action="{{ url_for('logging_search') }}" method="post">
+            <input type="hidden" name="busnumber" value="{{ plate }}">
+            <button type="submit">Log this bus</button>
+        </form>
         {% if message %}
             {{ message|safe }}
         {% endif %}

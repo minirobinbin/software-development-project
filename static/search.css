@@ -55,11 +55,16 @@ img {
     font-size: 2vw;
     font-family: SFProRounded;
     outline: none;
+    border: none;
 }
 
 #submitbutton {
     font-size: 3vw;
-    
+    border: none;
+    margin-left: 5px;
+    margin-right: 5px;
+    border-radius: 5px;
+    height: 100%;
 }
 
 /* Popup container */

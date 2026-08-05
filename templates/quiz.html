@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <link rel="stylesheet" href="{{ url_for('static', filename='main.css') }}">
+        <link rel="stylesheet" href="{{ url_for('static', filename='search.css') }}">
+        <link rel="icon" type="image/x-icon" href="{{ url_for('static', filename='icon.png') }}">
+        <link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.15.4/css/all.css">
+        <title>Melbourne bus tracker - Search bus</title>
+        <link href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" rel="stylesheet" />
+    </head>
+
+    <body>
+        <a href="{{ url_for('main') }}" class="homebutton">Home</a>
+        <h1>Quiz</h1>
+
+        <h2>Enter Bus</h2>
+        
+        <form action="{{ url_for('search_bus') }}" method="post" >
+
+            <p>Does {{ busnumber }} still have {{ myki }} readers?</p><br>
+
+            <input type="radio" name="readers" value="{{ myki }}" id="reader_yes">
+            <label for="reader_yes">Yes, still has {{ myki }}</label><br>
+
+            <input type="radio" name="readers" value="ACS" id="reader_acs">
+            <label for="reader_acs">Has ACS readers</label><br>
+
+            <input type="radio" name="readers" value="Vix" id="reader_vix">
+            <label for="reader_vix">Has Vix readers</label><br>
+
+            <input type="radio" name="readers" value="Conduent" id="reader_conduent">
+            <label for="reader_conduent">Has Conduent readers</label><br>
+
+
+            <p>Does {{ busnumber }} still have {{ livery }} livery?</p><br>
+
+            <input type="radio" name="livery" value="{{ livery }}" id="livery_yes">
+            <label for="livery_yes">Yes, still has {{ livery }} livery</label><br>
+
+            <input type="radio" name="livery" value="TV" id="livery_tv">
+            <label for="livery_tv">Now has TV livery</label><br>
+
+            <input type="radio" name="livery" value="PTV" id="livery_ptv">
+            <label for="livery_ptv">Now has PTV livery</label><br>
+
+            <input type="radio" name="livery" value="operator" id="livery_operator">
+            <label for="livery_operator">Now using operator livery</label><br>
+
+        </form>
+
+
+
+        <script>// When the user clicks on <div>, open the popup
+        function togglePopup() {
+        var popup = document.getElementById("myPopup");
+        popup.classList.toggle("show");
+        }
+        </script>
+
+        {% if message %}
+            {{ message|safe }}
+        {% endif %}
+    </body>
+</html>

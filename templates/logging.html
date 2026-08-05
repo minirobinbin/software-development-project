@@ -3,6 +3,7 @@
     <head>
         <link rel="stylesheet" href="{{ url_for('static', filename='main.css') }}">
         <link rel="stylesheet" href="{{ url_for('static', filename='log.css') }}">
+        <link rel="icon" type="image/x-icon" href="{{ url_for('static', filename='icon.png') }}">
         <link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.15.4/css/all.css">
         <title>Melbourne bus tracker - Log bus</title>
         <link href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" rel="stylesheet" />
@@ -11,16 +12,21 @@
     <body>
         <a href="{{ url_for('main') }}" class="homebutton">Home</a>
         <h1>Log a Bus</h1>
-        <button onclick="history.back()" id="backbutton"><i class="fas fa-arrow-circle-left"></i> Go Back</button>
+        <!-- <button onclick="history.back()" id="backbutton"><i class="fas fa-arrow-circle-left"></i> Go Back</button> -->
+        <a href="/log" class="backbutton"><i class="fas fa-arrow-circle-left"></i> Go Back</a>
 
         <form action="{{ url_for('log_bus') }}" method="post">
             <p>Bus</p>
-            <input name="busNumber" type="text" placeholder="Eg. D1360" autocomplete="off" required="required">
+            {% if busnumber %}
+                <input name="busNumber" type="text" placeholder="Eg. D1360" autocomplete="off" required="required" value="{{ busnumber }}">
+            {% else %}
+                <input name="busNumber" type="text" placeholder="Eg. D1360" autocomplete="off" required="required">
+            {% endif %}
             {% if error %}
                 <p style="color:red;">{{ error }}</p>
             {% endif %}
             <p>Date</p>
-            <input name="date" type="date" required="required">
+            <input name="date" type="date">
             <p>Route</p>
             <input name="route" type="text" placeholder="Eg. 517" autocomplete="off" required="required">
             <p>Start</p>
@@ -38,7 +44,8 @@
                 {% endfor %}
             </select>
             <br>
-            <button type="submit">Submit</button>
+            <br>
+            <button type="submit" style="background-color: rgb(222, 222, 222); border: none; padding: 5px 15px; border-radius: 5px;">Submit</button>
         </form>
 
         {% if message %}

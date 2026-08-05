@@ -60,14 +60,76 @@ async def get(bus,date,route,start,end):
     else:
         with open('logs.txt', 'w', newline='') as file:
             id = 0
-            
 
-    
     id = dectohex(hextodec(id)+1)
     with open('logs.txt','a') as logs:
         logs.write(f"#{id},{bus},{plate},{operator},{date},{route},{start},{end},{type}\n")
 
-    messagetosend = f'''<table style="border: 2px solid black;" id="logged">
+    try:
+        photo_path = os.path.join("static", "photos", f"{plate}.png")
+    except:
+        photo_path = ""
+    if os.path.exists(photo_path):
+        photo = f"photos/{plate}.png"
+        messagetosend = f'''<table style="border: 2px solid black;" id="logged">
+                <tr>
+                    <td>
+                        <b><p>Bus logged</p></b>
+                    </td>
+                    <td></td>
+                    <td></td>
+                    <td rowspan="4">
+                        <img src="{ url_for('static', filename=photo) }" class="logphoto">
+                    </td>
+                </tr>
+                <tr>
+                    <td>
+                        <b><p>Route</p></b>
+                        <p>{route}</p>
+                    </td>
+                    <td>
+                        <b><p>Operator</p></b>
+                        <p>{operator}</p>
+                    </td>
+                    <td>
+                        <b><p>Number</p></b>
+                        <p>{bus}</p>
+                    </td>
+                </tr>
+                <tr>
+                    <td>
+                        <b><p>Number Plate</p></b>
+                        <p>{plate}</p>
+                    </td>
+                    <td>
+                        <b><p>Type</p></b>
+                        <p>{type}</p>
+                    </td>
+                    <td>
+                        <b><p>Date</p></b>
+                        <p>{date}</p>
+                    </td>
+                </tr>
+                <tr>
+                    <td colspan="3">
+                        <b><p>Trip</p></b>
+                        <p>{start} to {end}</p>
+                    </td>
+                </tr>
+                <tr>
+                    <td>
+                        <p style="font-size: small;">Log ID #{id}</p>
+                    </td>
+                    <td></td>
+                    <td></td>
+                    <td>
+                        <a href="/quiz?plate={plate}" class="backbutton">Answer some quick questions?</a>
+                    </td>
+                </tr>
+            </table>'''
+
+    else:
+        messagetosend = f'''<table style="border: 2px solid black;" id="logged">
             <tr>
                 <td>
                     <b><p>Bus logged</p></b>
@@ -111,8 +173,13 @@ async def get(bus,date,route,start,end):
                 <td>
                     <p style="font-size: small;">Log ID #{id}</p>
                 </td>
+                <td></td>
+                <td colspan="2">
+                    <a href="/quiz?plate={plate}" class="backbutton" >Answer some quick questions?</a>
+                </td>
             </tr>
         </table>'''
+        
     return messagetosend
 
 async def getlogged():
@@ -200,9 +267,9 @@ async def getlogged():
                         <td rowspan="4">
                             <img src="{ url_for('static', filename="bus.png") }" class="logphoto">
                         </td>
-                        <td style="width:2px;">
-                            <form action="{{ url_for('deletelog') }}" method="post">
-                                <button type="submit" class="delete-btn"><i class="fas fa-trash"></i></button>
+                        <td style="width:1px;">
+                            <form action="{ url_for('deletelog') }" method="post">
+                                <button type="submit" class="delete-btn" name="log" value="{log}"><i class="fas fa-trash"></i></button>
                             </form>
                         </td>
                     </tr>
@@ -239,6 +306,13 @@ async def getlogged():
                         <td colspan="3">
                             <b><p>Trip</p></b>
                             <p>{logs[log]['start']} to {logs[log]['end']}</p>
+                        </td>
+                        <td></td>
+                        <td></td>
+                        <td>
+                            <form action="{ url_for('deletelog') }" method="post">
+                                <button type="submit" class="delete-btn" name="log" value="{log}"><i class="fas fa-trash"></i></button>
+                            </form>
                         </td>
                     </tr>
                 </table>'''

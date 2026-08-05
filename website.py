@@ -10,6 +10,7 @@ import utils.supportfunctions.platetolocation as platetolocation
 from collections import defaultdict
 from utils.supportfunctions.stats import topStats
 import utils.supportfunctions.downloadgtfs as downloadgtfs
+from datetime import date as datetime
 
 
 # starting procedure
@@ -48,7 +49,7 @@ async def log():
 
 @app.route('/logged')
 async def logged():
-    if os.path.exists("logs.txt"):
+    if os.path.exists("logs.txt") and os.path.getsize("logs.txt") != 0:
         messagetosend= await logpage.getlogged()
         lines = topStats('lines', 0)
         sets = topStats('sets', 0)
@@ -60,28 +61,63 @@ async def logged():
 
 @app.route('/logged', methods=['POST'])
 async def deletelog():
-    log = request.form['log']
+    log = request.form.get('log')
     print(log)
-
-    messagetosend= await logpage.getlogged()
-    lines = topStats('lines', 0)
-    sets = topStats('sets', 0)
-    pairs = topStats('pairs', 0)
-    return render_template("logged.html", message=messagetosend,toproute=lines[0],topbus=sets[0],toptrip=pairs[0])
+    with open("logs.txt", 'r+', newline='') as file:
+        data = file.readlines()
+        file.truncate(0)
+        file.seek(0)
+        
+        for r in data:
+            if r.split(',')[0] != f'{log}':
+                file.write(r)
+                
+    try:
+        messagetosend= await logpage.getlogged()
+        lines = topStats('lines', 0)
+        sets = topStats('sets', 0)
+        pairs = topStats('pairs', 0)
+        return render_template("logged.html", message=messagetosend,toproute=lines[0],topbus=sets[0],toptrip=pairs[0])
+    except:
+        messagetosend = "No logs to show!"
+        return render_template("logged.html", message=messagetosend)
 
 @app.route('/logging')
 async def logging():
     return render_template("logging.html", items=my_list)
 
-@app.route('/logging', methods=['POST'])
+@app.route('/logging/logged', methods=['POST'])
 async def log_bus():
     bus = request.form['busNumber'].upper()
     date = request.form['date']
+    print(f"date of log: {date}")
+    if date == '':
+        date = datetime.today()
     route = request.form['route']
     start = request.form['logStart']
     end = request.form['logEnd']
     messagetosend = await logpage.get(bus,date,route,start,end)
     return render_template("logging.html",message=messagetosend,items=my_list)
+
+@app.route('/logging', methods=['POST'])
+async def logging_search():
+    busnumber = request.form['busnumber']
+    return render_template("logging.html", items=my_list,busnumber=busnumber)
+
+@app.route('/quiz')
+async def quiz():
+    plate = request.args.get('plate')
+    print(plate)
+    with open('utils/bussets.csv','r') as file:
+        reader = csv.reader(file)
+        next(reader)
+        for row in reader:
+            if row[1] == plate:
+                busnumber = row[0]
+                operator = row[2]
+                livery = row[6]
+                myki = row[8]
+    return render_template("quiz.html", busnumber=busnumber,plate=plate,operator=operator,livery=livery,myki=myki)
 
 @app.route('/search')
 async def search():
@@ -118,9 +154,9 @@ async def search_bus():
         photo_path = ""
     if os.path.exists(photo_path):
         photo = f"photos/{plate}.png"
-        return render_template("searched.html", message=messagetosend, items=my_list, photo=photo, location=location, shapes=shapes)
+        return render_template("searched.html", message=messagetosend, items=my_list, photo=photo, location=location, shapes=shapes,plate=plate)
     else:
-        return render_template("searched.html", message=messagetosend, items=my_list, location=location, shapes=shapes)
+        return render_template("searched.html", message=messagetosend, items=my_list, location=location, shapes=shapes,plate=plate)
 
 @app.route('/history')
 async def history():
