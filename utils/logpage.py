@@ -9,7 +9,7 @@ def dectohex(decnum):
     hexnum = hex(decnum)
     return hexnum[2:].upper()
 
-async def get(bus,date,route,start,end):
+async def get(bus,date,route,start,end,userid):
     if bus[0] == "D":
         numbertest = bus[1:]
         operator = "Dysons"
@@ -50,19 +50,19 @@ async def get(bus,date,route,start,end):
                     plate = row[1]
                     bus = row[0]
                     operator = row[2]
-    if os.path.exists("logs.txt"):
-        with open('logs.txt', 'r+', newline='') as file:
+    if os.path.exists(f"utils/userlogs/{userid}.txt"):
+        with open(f"utils/userlogs/{userid}.txt", 'r+', newline='') as file:
             data = file.readlines()
             if data == []:
                 id = 0
             else:
                 id = data[-1].split(',')[0][1:]
     else:
-        with open('logs.txt', 'w', newline='') as file:
+        with open(f"utils/userlogs/{userid}.txt", 'w', newline='') as file:
             id = 0
 
     id = dectohex(hextodec(id)+1)
-    with open('logs.txt','a') as logs:
+    with open(f"utils/userlogs/{userid}.txt",'a') as logs:
         logs.write(f"#{id},{bus},{plate},{operator},{date},{route},{start},{end},{type}\n")
 
     try:
@@ -182,9 +182,9 @@ async def get(bus,date,route,start,end):
         
     return messagetosend
 
-async def getlogged():
+async def getlogged(userid):
     logs = {}
-    with open('logs.txt','r') as file:
+    with open(f"utils/userlogs/{userid}.txt",'r') as file:
         reader = csv.reader(file)
         for row in reader:
             logs[row[0]] = {

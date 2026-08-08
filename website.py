@@ -3,7 +3,7 @@ from flask import Flask, render_template, render_template_string
 import utils.logpage as logpage
 import utils.homepage as homepage
 import utils.searchpages as searchpages
-from flask import request
+from flask import request, session
 import csv
 import os
 import utils.supportfunctions.platetolocation as platetolocation
@@ -11,6 +11,7 @@ from collections import defaultdict
 from utils.supportfunctions.stats import topStats
 import utils.supportfunctions.downloadgtfs as downloadgtfs
 from datetime import date as datetime
+import utils.useraccounts as useraccounts
 
 
 # starting procedure
@@ -20,6 +21,7 @@ if not os.path.exists("trips.txt"):
     downloadgtfs.download("trips")
 
 app = Flask(__name__, static_folder='static', static_url_path='/static')
+app.secret_key = "verysecretkey"
 shapes = defaultdict(list)
 with open("shapes.txt", newline="") as f:
     reader = csv.reader(f)
@@ -45,15 +47,21 @@ my_list = ['Dole Ave/Cheddar Rd', 'Rex St/Taylors Rd', 'Yuille St/Centenary Ave'
 
 @app.route('/log')
 async def log():
+    userid = session.get('userid')
+    if not userid:
+        return render_template("login.html")
     return render_template("log.html")
 
 @app.route('/logged')
 async def logged():
-    if os.path.exists("logs.txt") and os.path.getsize("logs.txt") != 0:
-        messagetosend= await logpage.getlogged()
-        lines = topStats('lines', 0)
-        sets = topStats('sets', 0)
-        pairs = topStats('pairs', 0)
+    userid = session.get('userid')
+    if not userid:
+        return render_template("login.html")
+    if os.path.exists(f"utils/userlogs/{userid}.txt") and os.path.getsize(f"utils/userlogs/{userid}.txt") != 0:
+        messagetosend= await logpage.getlogged(userid)
+        lines = topStats('lines', 0,userid)
+        sets = topStats('sets', 0,userid)
+        pairs = topStats('pairs', 0,userid)
         return render_template("logged.html", message=messagetosend,toproute=lines[0],topbus=sets[0],toptrip=pairs[0])
     else:
         messagetosend = "No logs to show!"
@@ -61,9 +69,10 @@ async def logged():
 
 @app.route('/logged', methods=['POST'])
 async def deletelog():
+    userid = session.get('userid')
     log = request.form.get('log')
     print(log)
-    with open("logs.txt", 'r+', newline='') as file:
+    with open(f"utils/userlogs/{userid}.txt", 'r+', newline='') as file:
         data = file.readlines()
         file.truncate(0)
         file.seek(0)
@@ -73,10 +82,10 @@ async def deletelog():
                 file.write(r)
                 
     try:
-        messagetosend= await logpage.getlogged()
-        lines = topStats('lines', 0)
-        sets = topStats('sets', 0)
-        pairs = topStats('pairs', 0)
+        messagetosend= await logpage.getlogged(userid)
+        lines = topStats('lines', 0,userid)
+        sets = topStats('sets', 0,userid)
+        pairs = topStats('pairs', 0,userid)
         return render_template("logged.html", message=messagetosend,toproute=lines[0],topbus=sets[0],toptrip=pairs[0])
     except:
         messagetosend = "No logs to show!"
@@ -84,24 +93,36 @@ async def deletelog():
 
 @app.route('/logging')
 async def logging():
+    userid = session.get('userid')
+    if not userid:
+        return render_template("login.html")
+    busnumber = session.get('busnumber')
+    if busnumber:
+        session.pop('busnumber', None)
+        return render_template("logging.html", items=my_list,busnumber=busnumber)
     return render_template("logging.html", items=my_list)
 
 @app.route('/logging/logged', methods=['POST'])
 async def log_bus():
     bus = request.form['busNumber'].upper()
     date = request.form['date']
+    userid = session.get('userid')
     print(f"date of log: {date}")
     if date == '':
         date = datetime.today()
     route = request.form['route']
     start = request.form['logStart']
     end = request.form['logEnd']
-    messagetosend = await logpage.get(bus,date,route,start,end)
+    messagetosend = await logpage.get(bus,date,route,start,end,userid)
     return render_template("logging.html",message=messagetosend,items=my_list)
 
 @app.route('/logging', methods=['POST'])
 async def logging_search():
     busnumber = request.form['busnumber']
+    userid = session.get('userid')
+    if not userid:
+        session['busnumber'] = busnumber
+        return render_template("login.html")
     return render_template("logging.html", items=my_list,busnumber=busnumber)
 
 @app.route('/quiz')
@@ -161,6 +182,34 @@ async def search_bus():
 @app.route('/history')
 async def history():
     return render_template("history.html")
+
+@app.route('/login')
+async def login():
+    return render_template("login.html")
+
+@app.route('/login', methods=['POST'])
+async def logged_in():
+    username = request.form['username'].lower()
+    password = request.form['password']
+    userid = await useraccounts.signin(username,password)
+    return render_template("log.html")
+
+@app.route('/signup', methods=['POST'])
+async def signup():
+    username = request.form['username'].lower()
+    print(username)
+    # userid = await useraccounts.signin(username)
+    return render_template("signup.html",signup=username)
+
+@app.route('/signup/success', methods=['POST'])
+async def signed_up():
+    username = request.form['username'].lower()
+    password = request.form['password'].lower()
+    message = await useraccounts.signup(username,password)
+    if "signed" in message:
+        return render_template("signup.html",message=message)
+    else:
+        return render_template("signup.html",error=message)
 
 @app.after_request
 def add_header(response):

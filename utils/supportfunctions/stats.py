@@ -1,8 +1,8 @@
 import csv
 from collections import Counter
 
-def topStats(stat, year):
-    with open(f'logs.txt', newline='') as csvfile:
+def topStats(stat, year,userid):
+    with open(f"utils/userlogs/{userid}.txt", newline='') as csvfile:
         reader = csv.reader(csvfile)
         
         # Counters to keep track of line, station, set, date, type, and station pair frequencies

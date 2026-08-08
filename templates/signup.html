@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <link rel="stylesheet" href="{{ url_for('static', filename='main.css') }}">
+        <link rel="stylesheet" href="{{ url_for('static', filename='accounts.css') }}">
+        <link rel="icon" type="image/x-icon" href="{{ url_for('static', filename='icon.png') }}">
+        <link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.15.4/css/all.css">
+        <title>Melbourne bus tracker - Search bus</title>
+        <link href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" rel="stylesheet" />
+    </head>
+
+    <body>
+        <a href="{{ url_for('main') }}" class="homebutton">Home</a>
+            
+        <h1>Sign up</h1>
+        {% if message %}
+            <p>{{ message }}</p>
+            <a href="/login" class="button"><i class="fas fa-arrow-circle-left"></i> Go log in</a>
+        {% else %}
+            {% if error %}
+                <p>{{ error }}</p>
+            {% endif %}
+            <form action="{{ url_for('signed_up') }}" method="post">
+                <p>Email</p>
+                <input name="username" type="email" placeholder="Username" autocomplete="off" required="required">
+                <p>Password</p>
+                <input name="password" type="password" placeholder="Password" autocomplete="off" required="required">
+                <br>
+                <br>
+                <button type="submit" class="button">Sign up</button>
+            </form>
+        {% endif %}
+    </body>
+</html>
