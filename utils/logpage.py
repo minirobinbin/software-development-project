@@ -120,11 +120,10 @@ async def get(bus,date,route,start,end,userid):
                     <td>
                         <p style="font-size: small;">Log ID #{id}</p>
                     </td>
-                    <td></td>
-                    <td></td>
-                    <td>
+                    <td colspan="2">
                         <a href="/quiz?plate={plate}" class="backbutton">Answer some quick questions?</a>
                     </td>
+                    
                 </tr>
             </table>'''
 
@@ -173,9 +172,8 @@ async def get(bus,date,route,start,end,userid):
                 <td>
                     <p style="font-size: small;">Log ID #{id}</p>
                 </td>
-                <td></td>
                 <td colspan="2">
-                    <a href="/quiz?plate={plate}" class="backbutton" >Answer some quick questions?</a>
+                    <a href="/quiz?plate={plate}" class="backbutton">Answer some quick questions?</a>
                 </td>
             </tr>
         </table>'''
@@ -306,13 +304,6 @@ async def getlogged(userid):
                         <td colspan="3">
                             <b><p>Trip</p></b>
                             <p>{logs[log]['start']} to {logs[log]['end']}</p>
-                        </td>
-                        <td></td>
-                        <td></td>
-                        <td>
-                            <form action="{ url_for('deletelog') }" method="post">
-                                <button type="submit" class="delete-btn" name="log" value="{log}"><i class="fas fa-trash"></i></button>
-                            </form>
                         </td>
                     </tr>
                 </table>'''

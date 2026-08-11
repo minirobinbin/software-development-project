@@ -25,7 +25,7 @@ td {
     margin: 1px;
     overflow-y: auto;     
     overflow-x: hidden;
-    max-height: 90%;
+    max-height: 85%;
     scrollbar-width: none;
 }
 

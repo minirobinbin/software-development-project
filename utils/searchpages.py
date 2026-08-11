@@ -23,6 +23,10 @@ async def get(bus):
         operator = "McKenzies"
     elif len(bus) == 6:
         operator = "platenumber"
+    else:
+        messagetosend = f'Bus not found'
+        plate = ""
+        return messagetosend, plate
     if operator != "platenumber":
         with open('utils/bussets.csv','r') as bussetsFile:
             reader = csv.reader(bussetsFile)

@@ -15,11 +15,28 @@
         <a href="{{ url_for('main') }}" class="homebutton">Home</a>
         <h1>Search a Bus</h1>
         <button onclick="history.back()" id="backbutton"><i class="fas fa-arrow-circle-left"></i> Go Back</button>
-        <form action="{{ url_for('logging_search') }}" method="post">
-            <input type="hidden" name="busnumber" value="{{ plate }}">
-            <button type="submit">Log this bus</button>
-        </form>
+        {% if error %}
+            <br>
+            <br>
+            <br>
+            <b>{{ error }}</b>
+            <br>
+            <br>
+            <span>
+                Dysons: D<br>
+                Kinetic: K<br>
+                Transit Systems: TS<br>
+                Ventura: V<br>
+                CDC: C (also include depot letter eg: W,T or O)<br>
+                Skybus: S<br>
+                McKenzies: MK
+            </span>
+        {% endif %}
         {% if message %}
+            <form action="{{ url_for('logging_search') }}" method="post">
+                <input type="hidden" name="busnumber" value="{{ plate }}">
+                <button type="submit">Log this bus</button>
+            </form>
             {{ message|safe }}
         {% endif %}
         {% if location %}
@@ -49,7 +66,15 @@
                             maxZoom: 19,
                             attribution: '&copy; <a href="http://www.openstreetmap.org/copyright">OpenStreetMap</a>'
                         }).addTo(map);
-                        L.marker([lat,lng],{ icon: trainIcon }).addTo(map).bindPopup("<b>"+bus[key].number_plate+"</b>"+"</br>"+bus[key].text,{className: 'bus-popup',closeButton: false}).openPopup();  
+                        L.marker([lat,lng],{ icon: trainIcon }).addTo(map);
+                        map.dragging.disable();
+                        map.touchZoom.disable();
+                        map.scrollWheelZoom.disable();
+                        map.doubleClickZoom.disable();
+                        map.boxZoom.disable();
+                        map.keyboard.disable();
+                        map.zoomControl.remove();
+
                     }
                 var shapes = {{ shapes | tojson }};
                 console.log(shapes);
@@ -65,7 +90,7 @@
         {% endif %}
 
         {% if photo %}
-            <img src="{{ url_for('static', filename=photo) }}">
+            <img src="{{ url_for('static', filename=photo) }}" id="searchedphoto">
         {% endif %}
 
 

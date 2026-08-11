@@ -15,8 +15,8 @@
 
         <h2>Enter Bus</h2>
         
-        <form action="{{ url_for('search_bus') }}" method="post" id="box">
-            <input name="busNumber" type="text" placeholder="Eg. D1360" autocomplete="off" required="required" id="inputnumber">
+        <form action="{{ url_for('search_bus') }}" method="get" id="box">
+            <input name="busnumber" type="text" placeholder="Eg. D1360" autocomplete="off" required="required" class="inputfield">
             <button type="submit" id="submitbutton"><i class="fas fa-search"></i></button>
             <div class="popup" onclick="togglePopup()">
                 <i class="fas fa-info-circle"></i>
@@ -31,6 +31,10 @@
                 </span>
             </div>
         </form>
+        <br>
+        <h2>How to find your bus number</h2>
+        <p>Look for number on the side of the bus or the licence plate at the front and back of the bus.</p>
+        <img src="{{ url_for('static', filename='identify.png') }}" id="photo">
 
         <script>// When the user clicks on <div>, open the popup
         function togglePopup() {

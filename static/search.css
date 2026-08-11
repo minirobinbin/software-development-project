@@ -20,7 +20,7 @@ table {
     border-radius: 5px;
 }
 
-img {
+#searchedphoto {
     position: absolute;
     top: 20%; 
     width: 25%;
@@ -48,14 +48,8 @@ img {
     font-size: 1.3vw;
 }
 
-#inputnumber {
-    border-radius: 5px;
-    width: 13vw;
-    height: 4vw;
-    font-size: 2vw;
-    font-family: SFProRounded;
-    outline: none;
-    border: none;
+#photo {
+    width:25%;
 }
 
 #submitbutton {

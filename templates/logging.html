@@ -18,26 +18,23 @@
         <form action="{{ url_for('log_bus') }}" method="post">
             <p>Bus</p>
             {% if busnumber %}
-                <input name="busNumber" type="text" placeholder="Eg. D1360" autocomplete="off" required="required" value="{{ busnumber }}">
+                <input name="busNumber" type="text" placeholder="Eg. D1360" autocomplete="off" required="required" value="{{ busnumber }}" class="inputfield">
             {% else %}
-                <input name="busNumber" type="text" placeholder="Eg. D1360" autocomplete="off" required="required">
-            {% endif %}
-            {% if error %}
-                <p style="color:red;">{{ error }}</p>
+                <input name="busNumber" type="text" placeholder="Eg. D1360" autocomplete="off" required="required" class="inputfield">
             {% endif %}
             <p>Date</p>
-            <input name="date" type="date">
+            <input name="date" type="date" class="inputfield">
             <p>Route</p>
-            <input name="route" type="text" placeholder="Eg. 517" autocomplete="off" required="required">
+            <input name="route" type="text" placeholder="Eg. 517" autocomplete="off" required="required" class="inputfield">
             <p>Start</p>
-            <select name="logStart" class="stop" style="width: 200px;",required="required">
+            <select name="logStart" class="stop" style="width: 200px;",required="required" class="inputfield">
                 <option value=""></option>
                 {% for item in items %}
                     <option value="{{ item }}">{{ item }}</option>
                 {% endfor %}
             </select>
             <p>End</p>
-            <select name="logEnd" class="stop" style="width: 200px;" required="required">
+            <select name="logEnd" class="stop" style="width: 200px;" required="required" class="inputfield">
                 <option value=""></option>
                 {% for item in items %}
                     <option value="{{ item }}">{{ item }}</option>

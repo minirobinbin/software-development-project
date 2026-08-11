@@ -31,6 +31,7 @@ html, body {
     height: 20px;
     width: auto;
 }
+
 .circle {
     height: 16px;
     width: 16px;
@@ -48,5 +49,15 @@ html, body {
     transform-origin: left center;
     z-index: 0;
 } 
+
+.inputfield {
+    border-radius: 5px;
+    width: 13vw;
+    height: 4vw;
+    font-size: 2vw;
+    font-family: SFProRounded;
+    outline: none;
+    border: none;
+}
 
 @font-face { font-family: SFProRounded; src: url('SF-Pro-Rounded-Light.otf'); } 

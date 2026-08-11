@@ -2,6 +2,7 @@ import base64
 import csv
 import random
 from flask import session
+import os
 
 async def signin(username, password):
     with open("utils/accounts.csv", 'r') as accountfile:
@@ -17,7 +18,7 @@ async def signin(username, password):
                     session['userid'] = line[2]
                     return line[2] 
                 else:
-                    return "wrong password"
+                    return "Incorrect password"
         return "Incorrect username"
 
 def makeuserid():
@@ -34,6 +35,10 @@ def makeuserid():
         return makeuserid()
 
 async def signup(username, password):
+    if not os.path.exists("utils/accounts.csv"):
+        with open("utils/accounts.csv", "w", newline="") as accountfile:
+            writer = csv.writer(accountfile)
+            writer.writerow(["username", "password", "userid"])
     with open("utils/accounts.csv", 'r') as accountfile:
         reader = csv.reader(accountfile)
         next(reader)

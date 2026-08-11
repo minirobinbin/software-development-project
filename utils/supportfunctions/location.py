@@ -22,7 +22,10 @@ async def get():
                 'BS11RC': '1361',
                 'BS11RB': '1360',
                 'BS14FW': '1386',
-                'BS15AZ': '1394'
+                'BS15AZ': '1394',
+                '8026AO': '703',
+                '5457AO': '301',
+                '4600AO': '762'
             }
             for entity in feed.entity:
                 if entity.HasField("vehicle"):
@@ -36,5 +39,5 @@ async def get():
                         trip_id = vehicle.trip.trip_id
                         if datetime.strptime(start_time, "%H:%M:%S").strftime("%H:%M") < datetime.now().strftime("%H:%M"):
                             colour = 'FE5000'
-                            buslocation[trip_id] = {"number_plate":number_plate,"text":f'<a href="https://transportvic.me/bus/tracker/fleet?fleet={number_plate}">{route_id}</a>','location':location,"bearing":bearing,'colour':colour}
+                            buslocation[trip_id] = {"number_plate":number_plate,"text":f'<a href="searched?busnumber={number_plate}">{route_id}</a>','location':location,"bearing":bearing,'colour':colour}
     return buslocation

@@ -13,8 +13,11 @@
         <a href="{{ url_for('main') }}" class="homebutton">Home</a>
 
         {% if userid %}
+            <h1>Log in</h1>
+            <button onclick="history.back()" id="backbutton" class="button"><i class="fas fa-arrow-circle-left"></i> Go Back</button>
+            <br>
+            <br>
             {{ userid|safe }}
-            <button onclick="history.back()" id="backbutton"><i class="fas fa-arrow-circle-left"></i> Go Back</button>
         {% else %}
             <h1>Log in</h1>
             <form action="{{ url_for('logged_in') }}" method="post">
