@@ -200,7 +200,7 @@ async def search():
 async def search_bus():
     global shapes
     bus = request.args.get('busnumber')
-    messagetosend, plate = await searchpages.get(bus)
+    messagetosend, plate,body,chassis,operator,busnumber = await searchpages.get(bus)
     if "not found" in messagetosend:
         return render_template("searched.html", error=messagetosend)
     try:
@@ -231,9 +231,9 @@ async def search_bus():
         photo_path = ""
     if os.path.exists(photo_path):
         photo = f"photos/{plate}.png"
-        return render_template("searched.html", message=messagetosend, items=my_list, photo=photo, location=location, shapes=routeline,plate=plate)
+        return render_template("searched.html", message=messagetosend, items=my_list, photo=photo, location=location, shapes=shapes,plate=plate,body=body,chassis=chassis,operator=operator,busnumber=busnumber)
     else:
-        return render_template("searched.html", message=messagetosend, items=my_list, location=location, shapes=routeline,plate=plate)
+        return render_template("searched.html", message=messagetosend, items=my_list, location=location, shapes=shapes,plate=plate,body=body,chassis=chassis,operator=operator,busnumber=busnumber)
 
 @app.route('/history')
 async def history():
