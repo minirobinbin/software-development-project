@@ -3,7 +3,7 @@ from flask import Flask, render_template, render_template_string
 import utils.logpage as logpage
 import utils.homepage as homepage
 import utils.searchpages as searchpages
-from flask import request, session
+from flask import request, session, redirect, url_for
 import csv
 import os
 import utils.supportfunctions.platetolocation as platetolocation
@@ -135,6 +135,43 @@ async def logging_search():
         return render_template("login.html")
     return render_template("logging.html", items=my_list,busnumber=busnumber)
 
+@app.route('/log', methods=['POST'])
+async def log_quiz():
+    myki = request.form['readers']
+    livery = request.form['livery']
+    plate = request.form['plate']
+    bussets = []
+    # Read entire CSV
+    with open('utils/bussets.csv', 'r') as file:
+        data = csv.reader(file)
+        header = next(data)  # save header
+        for row in data:
+            bussets.append(row)
+
+    # Update matching row
+    bus = None
+    for row in bussets:
+        if row[1] == plate:
+            row[8] = myki       
+            row[6] = livery     
+            bus = row[0]         
+            break
+
+    # Write CSV back with header
+    with open('utils/bussets.csv', 'w', newline='') as file:
+        writer = csv.writer(file)
+        writer.writerow(header)
+        writer.writerows(bussets)
+
+    messagetosend = f"Updated {bus} data"
+    print(messagetosend)
+
+    userid = session.get('userid')
+    if not userid:
+        return render_template("login.html")
+    return redirect(url_for('search_bus', busnumber=plate))
+
+
 @app.route('/quiz')
 async def quiz():
     plate = request.args.get('plate')
@@ -148,6 +185,11 @@ async def quiz():
                 operator = row[2]
                 livery = row[6]
                 myki = row[8]
+    # if os.path.exists(f"utils/userlogs/{userid}.txt") and os.path.getsize(f"utils/userlogs/{userid}.txt") != 0:
+    #         messagetosend= await logpage.getlogged(userid)
+    #         lines = topStats('lines', 0,userid)
+    #         sets = topStats('sets', 0,userid)
+    #         pairs = topStats('pairs', 0,userid)
     return render_template("quiz.html", busnumber=busnumber,plate=plate,operator=operator,livery=livery,myki=myki)
 
 @app.route('/search')
@@ -166,6 +208,7 @@ async def search_bus():
     except:
         location = ""
     # print(location)
+    routeline = {}
     try:
         for trip in location:
             trip_id = trip
@@ -175,11 +218,12 @@ async def search_bus():
         for sid in shapes:
             # print(sid)
             if sid == shape:
-                shapes[sid] = [
+                routeline[sid] = [
                     (lat, lon) for seq, lat, lon in sorted(shapes[sid])
                 ]
     except Exception as e:
         print(f"error: {e}")
+        # downloadgtfs.download("shapes")
         shapes = defaultdict(list)
     try:
         photo_path = os.path.join("static", "photos", f"{plate}.png")
@@ -187,9 +231,9 @@ async def search_bus():
         photo_path = ""
     if os.path.exists(photo_path):
         photo = f"photos/{plate}.png"
-        return render_template("searched.html", message=messagetosend, items=my_list, photo=photo, location=location, shapes=shapes,plate=plate)
+        return render_template("searched.html", message=messagetosend, items=my_list, photo=photo, location=location, shapes=routeline,plate=plate)
     else:
-        return render_template("searched.html", message=messagetosend, items=my_list, location=location, shapes=shapes,plate=plate)
+        return render_template("searched.html", message=messagetosend, items=my_list, location=location, shapes=routeline,plate=plate)
 
 @app.route('/history')
 async def history():

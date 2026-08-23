@@ -31,13 +31,13 @@ async def get():
                 if entity.HasField("vehicle"):
                     vehicle = entity.vehicle
                     number_plate = vehicle.vehicle.id
-                    if number_plate in buses:
-                        route_id = vehicle.trip.route_id
-                        start_time = vehicle.trip.start_time
-                        location = f"{vehicle.position.latitude},{vehicle.position.longitude}"
-                        bearing = vehicle.position.bearing
-                        trip_id = vehicle.trip.trip_id
-                        if datetime.strptime(start_time, "%H:%M:%S").strftime("%H:%M") < datetime.now().strftime("%H:%M"):
-                            colour = 'FE5000'
-                            buslocation[trip_id] = {"number_plate":number_plate,"text":f'<a href="searched?busnumber={number_plate}">{route_id}</a>','location':location,"bearing":bearing,'colour':colour}
+                    # if number_plate in buses:
+                    route_id = vehicle.trip.route_id
+                    start_time = vehicle.trip.start_time
+                    location = f"{vehicle.position.latitude},{vehicle.position.longitude}"
+                    bearing = vehicle.position.bearing
+                    trip_id = vehicle.trip.trip_id
+                    if datetime.strptime(start_time, "%H:%M:%S").strftime("%H:%M") < datetime.now().strftime("%H:%M"):
+                        colour = 'FE5000'
+                        buslocation[trip_id] = {"number_plate":number_plate,"text":f'<a href="searched?busnumber={number_plate}">{route_id}</a>','location':location,"bearing":bearing,'colour':colour}
     return buslocation

@@ -13,39 +13,53 @@
         <a href="{{ url_for('main') }}" class="homebutton">Home</a>
         <h1>Quiz</h1>
 
-        <h2>Enter Bus</h2>
+        <h2>{{ busnumber }} operated by {{ operator }}</h2>
         
-        <form action="{{ url_for('search_bus') }}" method="post" >
+        <form method="post" >
 
-            <p>Does {{ busnumber }} still have {{ myki }} readers?</p><br>
+            <b><p>Does {{ busnumber }} still have {{ myki }} readers?</p></b>
 
             <input type="radio" name="readers" value="{{ myki }}" id="reader_yes">
             <label for="reader_yes">Yes, still has {{ myki }}</label><br>
-
-            <input type="radio" name="readers" value="ACS" id="reader_acs">
-            <label for="reader_acs">Has ACS readers</label><br>
-
-            <input type="radio" name="readers" value="Vix" id="reader_vix">
-            <label for="reader_vix">Has Vix readers</label><br>
-
-            <input type="radio" name="readers" value="Conduent" id="reader_conduent">
-            <label for="reader_conduent">Has Conduent readers</label><br>
-
-
-            <p>Does {{ busnumber }} still have {{ livery }} livery?</p><br>
+            {% if myki != "ACS" %}
+                <input type="radio" name="readers" value="ACS" id="reader_acs">
+                <label for="reader_acs">Has ACS readers</label><br>
+            {% endif %}
+            {% if myki != "Vix" %}
+                <input type="radio" name="readers" value="Vix" id="reader_vix">
+                <label for="reader_vix">Has Vix readers</label><br>
+            {% endif %}
+            {% if myki != "Conduent" %}
+                <input type="radio" name="readers" value="Conduent" id="reader_conduent">
+                <label for="reader_conduent">Has Conduent readers</label><br>
+            {% endif %}
+            {% if myki != "N/A" %}
+                <input type="radio" name="readers" value="N/a" id="reader_no">
+                <label for="reader_no">Don't have readers</label><br>
+            {% endif %}
+            <br>
+            <b><p>Does {{ busnumber }} still have {{ livery }} livery?</p></b>
 
             <input type="radio" name="livery" value="{{ livery }}" id="livery_yes">
             <label for="livery_yes">Yes, still has {{ livery }} livery</label><br>
-
-            <input type="radio" name="livery" value="TV" id="livery_tv">
-            <label for="livery_tv">Now has TV livery</label><br>
-
-            <input type="radio" name="livery" value="PTV" id="livery_ptv">
-            <label for="livery_ptv">Now has PTV livery</label><br>
-
-            <input type="radio" name="livery" value="operator" id="livery_operator">
-            <label for="livery_operator">Now using operator livery</label><br>
-
+            {% if livery != "TV" %}
+                <input type="radio" name="livery" value="TV" id="livery_tv">
+                <label for="livery_tv">Now has TV livery</label><br>
+            {% endif %}
+            {% if livery != "PTV" %}
+                <input type="radio" name="livery" value="PTV" id="livery_ptv">
+                <label for="livery_ptv">Now has PTV livery</label><br>
+            {% endif %}
+            {% if livery != operator %}
+                <input type="radio" name="livery" value="operator" id="livery_operator">
+                <label for="livery_operator">Now using operator livery</label><br>
+            {% endif %}
+            {% if livery != "Plain" %}
+                <input type="radio" name="livery" value="plain" id="livery_plain">
+                <label for="livery_plain">Now no more livery (Plain white)</label><br>
+            {% endif %}
+            <button type="submit" class="button" name='plate' value='{{ plate }}' formaction="{{ url_for('log_quiz') }}">Submit to home page</button>
+            <!-- <button type="submit" class="button" name='plate' value='{{ plate }}' formaction="{{ url_for('quiz') }}">Submit to fun quiz</button> -->
         </form>
 
 

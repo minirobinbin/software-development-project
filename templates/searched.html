@@ -44,49 +44,65 @@
                 <div id="map"></div>
             </div>
             <script>
-                var bus = {{ location | tojson }};
-                    // console.log(bus)
-                    for (const key in bus) {
-                        // console.log(bus[key].colour);
-                        const bearing = bus[key].bearing || 0; // fallback if missing
-                        const trainIcon = L.divIcon({
-                        html: `
-                            <div class="location">
-                                <div class="circle" style='background-color: #${bus[key].colour}'></div>
-                                <div class="triangle" style="transform: rotate(${bearing}deg)"></div>
-                            </div>
-                        `,
-                        className: "",   // prevents Leaflet from adding default styles
-                        iconSize: [30, 20], // adjust to match your design
-                        iconAnchor: [15, 10] // center the marker properly
-                    });
-                        const [lat, lng] = bus[key].location.split(",");
-                        var map = L.map('map',{zoomControl: false}).setView([lat, lng], 15);
-                        L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
-                            maxZoom: 19,
-                            attribution: '&copy; <a href="http://www.openstreetmap.org/copyright">OpenStreetMap</a>'
-                        }).addTo(map);
-                        L.marker([lat,lng],{ icon: trainIcon }).addTo(map);
-                        map.dragging.disable();
-                        map.touchZoom.disable();
-                        map.scrollWheelZoom.disable();
-                        map.doubleClickZoom.disable();
-                        map.boxZoom.disable();
-                        map.keyboard.disable();
-                        map.zoomControl.remove();
+            // Create map ONCE
+            var map = L.map('map', { zoomControl: false });
 
-                    }
-                var shapes = {{ shapes | tojson }};
-                console.log(shapes);
-                // Draw each shape
-                Object.values(shapes).forEach(coords => {
-                    L.polyline(coords, {
-                        color: "orange",
-                        weight: 5,
-                        rotation: 45
-                    }).addTo(map);
+            L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                maxZoom: 19,
+                attribution: '&copy; OpenStreetMap'
+            }).addTo(map);
+            
+            // Add shapes
+            var shapes = {{ shapes | tojson }};
+            Object.values(shapes).forEach(coords => {
+                L.polyline(coords, {
+                    color: "orange",
+                    weight: 5
+                }).addTo(map);
+            });
+
+            // Add bus markers
+            var bus = {{ location | tojson }};
+            var first = true;
+
+            for (const key in bus) {
+                const bearing = bus[key].bearing || 0;
+
+                const trainIcon = L.divIcon({
+                    html: `
+                        <div class="location">
+                            <div class="circle" style='background-color: #${bus[key].colour}'></div>
+                            <div class="triangle" style="transform: rotate(${bearing}deg)"></div>
+                        </div>
+                    `,
+                    className: "",
+                    iconSize: [30, 20],
+                    iconAnchor: [15, 10]
                 });
-            </script>
+
+                const [lat, lng] = bus[key].location.split(",");
+
+                const marker = L.marker([lat, lng], { icon: trainIcon })
+                    .addTo(map)
+                    .bindPopup(
+                        "<b>" + bus[key].number_plate + "</b><br>" + bus[key].text,
+                        { className: 'bus-popup', closeButton: false }
+                    );
+
+                // Set view
+                map.setView([lat, lng], 13);
+                marker.openPopup()
+            }
+
+            // Disable interactions
+            map.dragging.disable();
+            map.touchZoom.disable();
+            map.scrollWheelZoom.disable();
+            map.doubleClickZoom.disable();
+            map.boxZoom.disable();
+            map.keyboard.disable();
+            map.zoomControl.remove();
+        </script>
         {% endif %}
 
         {% if photo %}

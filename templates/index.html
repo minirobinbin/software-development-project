@@ -27,34 +27,46 @@
     
     </body>
     <script>
-        var map = L.map('map',{zoomControl: false}).setView([-37.73115500, 145.07864378], 13);
-        L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
-            maxZoom: 19,
-            attribution: '&copy; <a href="http://www.openstreetmap.org/copyright">OpenStreetMap</a>'
-        }).addTo(map);
-        
-        // var viewbank = L.marker([-37.74115500, 145.08864378]).addTo(map);
-        // viewbank.bindPopup("<b>Viewbank  College on Warren Rd</b><br>Stop ID: 44595");
-        
+    var map = L.map('map',{zoomControl: false}).setView([-37.73115500, 145.07864378], 13);
+    L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+        maxZoom: 19,
+        attribution: '&copy; <a href="http://www.openstreetmap.org/copyright">OpenStreetMap</a>'
+    }).addTo(map);
 
+    map.whenReady(function () {
         var trains = {{ buslocation | tojson }};
-            // console.log(trains)
-            for (const key in trains) {
-                // console.log(trains[key].colour);
-                const bearing = trains[key].bearing || 0; // fallback if missing
-                const trainIcon = L.divIcon({
+        var group = L.layerGroup();   // fast batch container
+
+        for (const key in trains) {
+            const bearing = trains[key].bearing || 0;
+
+            const trainIcon = L.divIcon({
                 html: `
                     <div class="location">
-                        <div class="circle" style='background-color: #${trains[key].colour}'>${trains[key].number_plate}</div>
+                        <div class="circle" style='background-color: #${trains[key].colour}'>
+                            ${trains[key].number_plate}
+                        </div>
                         <div class="triangle" style="transform: rotate(${bearing}deg)"></div>
                     </div>
                 `,
-                className: "",   // prevents Leaflet from adding default styles
-                iconSize: [30, 20], // adjust to match your design
-                iconAnchor: [15, 10] // center the marker properly
+                className: "",
+                iconSize: [30, 20],
+                iconAnchor: [15, 10]
             });
-                const [lat, lng] = trains[key].location.split(",");
-                L.marker([lat,lng],{ icon: trainIcon }).addTo(map).bindPopup("<b>"+trains[key].number_plate+"</b>"+"</br>"+trains[key].text,{className: 'bus-popup',closeButton: false}).openPopup();  
-            }
-    </script>
+
+            const [lat, lng] = trains[key].location.split(",");
+            group.addLayer(
+                L.marker([lat, lng], { icon: trainIcon })
+                .bindPopup(
+                    "<b>" + trains[key].number_plate + "</b><br>" + trains[key].text,
+                    { className: 'bus-popup', closeButton: false }
+                )
+            );
+        }
+
+        group.addTo(map);  // add all markers at once (MUCH faster)
+    });
+
+</script>
+
 </html>
