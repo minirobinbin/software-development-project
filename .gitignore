@@ -14,3 +14,4 @@ bussets.csv
 log_template.html
 .env
 utils/userlogs/
+utils/accounts.csv

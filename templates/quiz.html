@@ -62,15 +62,6 @@
             <!-- <button type="submit" class="button" name='plate' value='{{ plate }}' formaction="{{ url_for('quiz') }}">Submit to fun quiz</button> -->
         </form>
 
-
-
-        <script>// When the user clicks on <div>, open the popup
-        function togglePopup() {
-        var popup = document.getElementById("myPopup");
-        popup.classList.toggle("show");
-        }
-        </script>
-
         {% if message %}
             {{ message|safe }}
         {% endif %}

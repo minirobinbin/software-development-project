@@ -1,5 +1,8 @@
+# import all modules needed
 import csv
+
 async def get(bus):
+    # find operator of bus
     if bus[0] == "D":
         numbertest = bus[1:]
         operator = "Dysons"
@@ -21,7 +24,7 @@ async def get(bus):
     elif bus[:2] == "MK":
         numbertest = bus[2:]
         operator = "McKenzies"
-    elif len(bus) == 6:
+    elif len(bus) == 6: # numberplate was used
         operator = "platenumber"
     else:
         messagetosend = f'''Bus not found'''
@@ -29,7 +32,7 @@ async def get(bus):
         body = ""
         operator = ""
         bus = ""
-        return messagetosend, plate,body,chassis,operator,bus
+        return messagetosend, plate,body,chassis,operator,bus # return error message
     if operator != "platenumber":
         with open('utils/bussets.csv','r') as bussetsFile:
             reader = csv.reader(bussetsFile)
@@ -58,6 +61,7 @@ async def get(bus):
                     myki = row[8]
                     operator = row[2]
     try:
+        # build table to return
         messagetosend = f'''<table style="border: 2px solid black;">
             <tr>
                 <td>
@@ -107,7 +111,7 @@ async def get(bus):
         </table>'''
         return messagetosend, plate,body,chassis,operator,bus
     except:
-        messagetosend = f'''Bus not found'''
+        messagetosend = f'''Bus not found''' # error message
         plate = ""
         body = ""
         operator = ""

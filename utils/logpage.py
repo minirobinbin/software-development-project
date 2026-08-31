@@ -1,6 +1,9 @@
+# import all modules needed
 import csv
 from flask import url_for
 import os
+
+# helper functions to convert between hex to decimal
 def hextodec(hexnum):
         decnum = int(str(hexnum), 16) 
         return decnum
@@ -50,15 +53,15 @@ async def get(bus,date,route,start,end,userid):
                     plate = row[1]
                     bus = row[0]
                     operator = row[2]
-    if os.path.exists(f"utils/userlogs/{userid}.txt"):
+    if os.path.exists(f"utils/userlogs/{userid}.txt"): # check if user has a log file
         with open(f"utils/userlogs/{userid}.txt", 'r+', newline='') as file:
             data = file.readlines()
             if data == []:
                 id = 0
             else:
-                id = data[-1].split(',')[0][1:]
+                id = data[-1].split(',')[0][1:] # get last log id
     else:
-        with open(f"utils/userlogs/{userid}.txt", 'w', newline='') as file:
+        with open(f"utils/userlogs/{userid}.txt", 'w', newline='') as file: # create log file if it doesnt exist with log id as 0
             id = 0
 
     id = dectohex(hextodec(id)+1)
@@ -69,7 +72,7 @@ async def get(bus,date,route,start,end,userid):
         photo_path = os.path.join("static", "photos", f"{plate}.png")
     except:
         photo_path = ""
-    if os.path.exists(photo_path):
+    if os.path.exists(photo_path): # check if logged bus has a photo in the database
         photo = f"photos/{plate}.png"
         messagetosend = f'''<table style="border: 2px solid black;" id="logged">
                 <tr>
@@ -127,7 +130,7 @@ async def get(bus,date,route,start,end,userid):
                 </tr>
             </table>'''
 
-    else:
+    else: # if there isnt a photo
         messagetosend = f'''<table style="border: 2px solid black;" id="logged">
             <tr>
                 <td>
@@ -180,9 +183,9 @@ async def get(bus,date,route,start,end,userid):
         
     return messagetosend
 
-async def getlogged(userid):
+async def getlogged(userid): # function for view log page
     logs = {}
-    with open(f"utils/userlogs/{userid}.txt",'r') as file:
+    with open(f"utils/userlogs/{userid}.txt",'r') as file: # get all logs
         reader = csv.reader(file)
         for row in reader:
             logs[row[0]] = {
@@ -196,7 +199,7 @@ async def getlogged(userid):
                 "type": row[8]
             }
     messagetosend = ""
-    for log in logs:
+    for log in logs: # for each log, add a table of data to the main table
         try:
             photo_path = os.path.join("static", "photos", f"{logs[log]['plate']}.png")
         except:
